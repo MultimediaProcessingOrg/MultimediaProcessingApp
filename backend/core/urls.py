@@ -1,10 +1,13 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from .views import SourceFileViewSet
+from .views import JobViewSet, OperationHistoryViewSet, SourceFileViewSet
 
 router = DefaultRouter()
-router.register("files", SourceFileViewSet, basename="sourcefile")
+router.register(r"files", SourceFileViewSet, basename="sourcefile")
+router.register(r"jobs", JobViewSet, basename="job")
+router.register(r"history", OperationHistoryViewSet, basename="history")
 
-app_name = "core"
-urlpatterns = [path("", include(router.urls))]
+urlpatterns = [
+    path("", include(router.urls)),
+]

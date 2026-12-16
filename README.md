@@ -5,6 +5,7 @@ Aplikacja webowa do transkodowania plików multimedialnych (wideo/audio).
 ## Stack
 
 - Backend: Django 5 + DRF (REST API)
+- Backend: Django 5 + DRF (REST API)
 - Frontend: React 18 + Vite 5 + Tailwind
 - Kolejka zadań: Celery + Redis
 - DB: PostgreSQL 16
@@ -25,6 +26,7 @@ Aplikacja webowa do transkodowania plików multimedialnych (wideo/audio).
 ## Struktura
 
 - `backend/` - Django REST API
+- `backend/` - Django REST API
 - `worker/` - Celery worker + FastAPI (FFmpeg)
 - `frontend/` - React SPA
 - `docs/` - Dokumentacja
@@ -40,6 +42,26 @@ Autoryzacja JWT: `POST /api/auth/token/` (username + password).
 - `POST /api/jobs/{id}/retry/` - ponowienie zadania
 - `GET /api/jobs/{id}/download/` - pobranie wyniku
 - `GET /api/history/` - historia operacji
+
+### Przykładowy przepływ (curl)
+
+```bash
+TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin","password":"admin"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["access"])')
+
+curl -X POST http://localhost:8000/api/files/ \
+  -H "Authorization: Bearer $TOKEN" \
+  -F "file=@sample.mp4"
+
+curl -X POST http://localhost:8000/api/jobs/ \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"source_file":"<ID>","type":"TRANSCODE","params":{"video_codec":"libx264","crf":23}}'
+
+curl -X GET http://localhost:8000/api/jobs/<JOB_ID>/download/ \
+  -H "Authorization: Bearer $TOKEN" --output output.mp4
+```
 
 ## Role użytkowników
 

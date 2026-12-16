@@ -8,7 +8,10 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - media_net
     healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-media} -d ${POSTGRES_DB:-media_converter}"]
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-media} -d ${POSTGRES_DB:-media_converter}"]
       interval: 10s
       timeout: 5s
@@ -20,6 +23,8 @@ services:
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redisdata:/data
+    networks:
+      - media_net
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -39,10 +44,36 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    networks:
+      - media_net
     volumes:
       - mediaVolume:/app/media
+
+  worker:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    command: celery -A backend.celery worker -Q media -l INFO --concurrency=${CELERY_WORKER_CONCURRENCY:-2}
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_started
+    networks:
+      - media_net
+    volumes:
+      - mediaVolume:/app/media
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A backend.celery inspect ping -d celery@$$HOSTNAME"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
 volumes:
   pgdata:
   redisdata:
   mediaVolume:
+
+networks:
+  media_net:
