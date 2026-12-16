@@ -12,7 +12,6 @@ services:
       - media_net
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-media} -d ${POSTGRES_DB:-media_converter}"]
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-media} -d ${POSTGRES_DB:-media_converter}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -69,6 +68,42 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+
+  fastapi:
+    build:
+      context: ./worker
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080
+    env_file: .env
+    depends_on:
+      backend:
+        condition: service_started
+    expose:
+      - "8080"
+    networks:
+      - media_net
+    volumes:
+      - mediaVolume:/app/media
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/internal/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_BACKEND_URL: http://backend:8000
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - media_net
 
 volumes:
   pgdata:

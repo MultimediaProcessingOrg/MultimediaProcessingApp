@@ -5,7 +5,6 @@ Aplikacja webowa do transkodowania plików multimedialnych (wideo/audio).
 ## Stack
 
 - Backend: Django 5 + DRF (REST API)
-- Backend: Django 5 + DRF (REST API)
 - Frontend: React 18 + Vite 5 + Tailwind
 - Kolejka zadań: Celery + Redis
 - DB: PostgreSQL 16
@@ -25,7 +24,6 @@ Aplikacja webowa do transkodowania plików multimedialnych (wideo/audio).
 
 ## Struktura
 
-- `backend/` - Django REST API
 - `backend/` - Django REST API
 - `worker/` - Celery worker + FastAPI (FFmpeg)
 - `frontend/` - React SPA
@@ -62,6 +60,12 @@ curl -X POST http://localhost:8000/api/jobs/ \
 curl -X GET http://localhost:8000/api/jobs/<JOB_ID>/download/ \
   -H "Authorization: Bearer $TOKEN" --output output.mp4
 ```
+
+## Testy
+
+- Backend: `cd backend && python manage.py test core`
+- Worker: `cd worker && pytest`
+- Frontend: `cd frontend && npm test`
 
 ## Role użytkowników
 
