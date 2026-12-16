@@ -105,6 +105,7 @@ class AudioProcessParamsSerializer(_BaseParamsSerializer):
     duration_s = _float_range("duration_s", 0.1, 86400, required=False, default=None)
 
 class InspectParamsSerializer(_BaseParamsSerializer):
+    pass
 
 PARAMS_SERIALIZERS = {
     JobType.TRANSCODE: TranscodeParamsSerializer,

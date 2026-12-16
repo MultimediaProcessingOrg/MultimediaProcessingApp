@@ -73,6 +73,7 @@ EXTENSION_MIME_PREFIXES = {
 }
 
 class UploadValidationError(serializers.ValidationError):
+    pass
 
 def get_extension(filename: str) -> str:
     return Path(filename or "").suffix.lower().lstrip(".")
