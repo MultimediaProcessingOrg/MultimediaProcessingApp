@@ -12,6 +12,7 @@ services:
       - media_net
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-media} -d ${POSTGRES_DB:-media_converter}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-media} -d ${POSTGRES_DB:-media_converter}"]
       interval: 10s
       timeout: 5s
       retries: 5
