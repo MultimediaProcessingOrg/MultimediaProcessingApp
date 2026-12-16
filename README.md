@@ -14,13 +14,14 @@ Aplikacja webowa do transkodowania plików multimedialnych (wideo/audio).
 
 - Python 3.11+
 - Node 18+
-- Docker + Docker Compose
+- Podman + Podman Compose
 
 ## Konfiguracja
 
 1. Skopiuj `.env.example` do `.env`.
 2. Ustaw `SECRET_KEY`, `POSTGRES_PASSWORD`, `INTERNAL_SHARED_TOKEN`.
-3. Uruchom `docker compose up`.
+3. Uruchom `podman compose up -d` w katalogu głównym projektu.
+4. Utwórz konto: `podman compose exec backend python manage.py createsuperuser`.
 
 ## Struktura
 
@@ -29,6 +30,20 @@ Aplikacja webowa do transkodowania plików multimedialnych (wideo/audio).
 - `frontend/` - React SPA
 - `docs/` - Dokumentacja
 - `scripts/` - Skrypty pomocnicze
+
+## Interfejs webowy
+
+Otwórz `http://localhost:3000`.
+
+- `/login` - logowanie
+- `/` - dashboard
+- `/files` - pliki
+- `/jobs` - zadania
+- `/jobs/{id}` - szczegóły zadania
+- `/upload` - przesyłanie plików
+- `/history` - historia operacji
+
+Wszystkie ścieżki poza `/login` wymagają zalogowania.
 
 ## API
 
@@ -46,7 +61,7 @@ Autoryzacja JWT: `POST /api/auth/token/` (username + password).
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
   -H 'Content-Type: application/json' \
-  -d '{"username":"admin","password":"admin"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["access"])')
+  -d '{"username":"<USERNAME>","password":"<PASSWORD>"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["access"])')
 
 curl -X POST http://localhost:8000/api/files/ \
   -H "Authorization: Bearer $TOKEN" \

@@ -8,6 +8,40 @@
   }
 
   body {
-    @apply bg-slate-950 text-slate-100;
+    @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-surface-line bg-surface-raised p-5 shadow-lg shadow-black/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-surface-line bg-surface px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-200 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-surface-raised hover:text-slate-100;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-medium text-slate-300;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-surface-line bg-surface-sunken px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+
+  .field-error {
+    @apply text-sm text-rose-300;
   }
 }
